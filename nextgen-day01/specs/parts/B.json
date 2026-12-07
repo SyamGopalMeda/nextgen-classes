@@ -1,0 +1,225 @@
+[
+ {
+  "type": "section",
+  "min": 0.5,
+  "num": "03",
+  "title": "Variables and data types",
+  "subtitle": "Give your values a name, and know what kind they are",
+  "time": "17 min",
+  "notes": "Now we start storing information. Every app, including CampusConnect, remembers things: names, marks, attendance. Variables are how a program remembers. Ask: where does Instagram keep your username while you use the app?"
+ },
+ {
+  "type": "concept",
+  "min": 2,
+  "kicker": "§3 · VARIABLES",
+  "title": "A variable is a name tag on a value",
+  "term": "Variable",
+  "definition": "A name you give to a value so you can use it again later.",
+  "analogy": "Like the name label on a tiffin box or a hostel locker: the label tells you whose box it is.",
+  "technical": "marks = 85 puts the label *marks* on the value 85. Later, writing marks gives you 85.",
+  "why": "Programs remember things using names: a student's name, marks, attendance in CampusConnect.",
+  "notes": "Hold up an imaginary tiffin box with Ravi's name on it. The label is not the food; it just tells you which box to pick. A variable is the same: a label stuck on a value. Ask the class: if two boxes both say Ravi, which one do you pick? That is why names should be clear."
+ },
+ {
+  "type": "code",
+  "min": 2,
+  "title": "Store Ravi's details in variables",
+  "file": "Colab cell",
+  "lang": "python",
+  "code": "name = \"Ravi\"\nage = 19\nmarks = 85\ncgpa = 8.4\nis_present = True\nprint(name, age, marks)\nprint(cgpa, is_present)",
+  "output": "Ravi 19 85\n8.4 True",
+  "explain": [
+   "Left side: the name. Right side: the value",
+   "Text needs quotes; numbers and True do not",
+   "print() shows the value, not the name"
+  ],
+  "notes": "Type this live in Colab, one line at a time, and run with Shift+Enter. Point out that print shows 85, not the word marks. Text like Ravi needs quotes, numbers and True do not. Ask: what would print(\"name\") show, with quotes? Answer: the word name itself."
+ },
+ {
+  "type": "code",
+  "min": 2,
+  "title": "= means \"store\", not \"equals\"",
+  "file": "Colab cell",
+  "lang": "python",
+  "code": "marks = 85\nprint(\"Before:\", marks)\nmarks = 92   # store a new value\nprint(\"After:\", marks)\nmarks = marks + 3\nprint(\"Bonus:\", marks)",
+  "output": "Before: 85\nAfter: 92\nBonus: 95",
+  "explain": [
+   "= stores the right side in the name on the left",
+   "The new value replaces the old one",
+   "marks = marks + 3: take marks, add 3, store back"
+  ],
+  "notes": "Read = aloud as 'store', never as 'equals'. Ravi's marks were re-checked and went from 85 to 92: the old value is simply replaced. Then marks = marks + 3 looks wrong in maths class, but in Python it means take the current marks, add 3, and store the result back. Ask: after these lines, what is marks? 95."
+ },
+ {
+  "type": "table",
+  "min": 1.5,
+  "title": "Good names and bad names",
+  "cols": [
+   "Name",
+   "Allowed?",
+   "Why"
+  ],
+  "rows": [
+   [
+    "student_name",
+    "Yes, best style",
+    "Words joined with _"
+   ],
+   [
+    "total_marks",
+    "Yes",
+    "Clear meaning"
+   ],
+   [
+    "2nd_name",
+    "Error",
+    "Cannot start with a digit"
+   ],
+   [
+    "student name",
+    "Error",
+    "No spaces allowed"
+   ],
+   [
+    "Name vs name",
+    "Two different names",
+    "Python is case-sensitive"
+   ]
+  ],
+  "verdict": "Use small letters and _ between words: student_name, total_marks.",
+  "notes": "This style is called snake_case: small letters with underscores. Type 2nd_name = \"Ravi\" live and show the SyntaxError. Then show that Name and name are two different variables. Ask: is attendance_percent a good name? Yes, it is clear and follows the rules."
+ },
+ {
+  "type": "concept",
+  "min": 1.5,
+  "kicker": "§3 · DATA TYPES",
+  "title": "Every value has a type",
+  "term": "Data type",
+  "definition": "The kind of value: whole number (int), decimal (float), text (str) or True/False (bool).",
+  "analogy": "In a tiffin, dal, roti and pickle go in different boxes. Different kinds, handled differently.",
+  "technical": "age = 19 is int, cgpa = 8.4 is float, name = \"Ravi\" is str, is_present = True is bool.",
+  "why": "The type decides what works: 85 + 5 adds numbers, but \"85\" + \"5\" joins text.",
+  "notes": "Four types are enough for today: int, float, str and bool. Python looks at the value and picks the type for you. Map each one to Ravi: age is int, cgpa is float, name is str, is_present is bool. Ask: what type is attendance 92.5? Float, because it has a decimal point."
+ },
+ {
+  "type": "code",
+  "min": 2.5,
+  "title": "type() tells you a value's type",
+  "file": "Colab cell",
+  "lang": "python",
+  "code": "print(type(19))\nprint(type(8.4))\nprint(type(\"Ravi\"))\nprint(type(True))\nprint(type(\"85\"))",
+  "output": "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>\n<class 'str'>",
+  "explain": [
+   "Ignore the word class; read the type name",
+   "\"85\" in quotes is text (str), not a number"
+  ],
+  "notes": "Run each line live, but ask the class to predict each answer before you press Shift+Enter. Tell students to ignore the word class and just read the last word. The last line is the surprise: 85 in quotes is a str, not an int. Ask: what is type(85.0)? Float."
+ },
+ {
+  "type": "activity",
+  "min": 5,
+  "title": "Your turn: your own profile",
+  "minutes": 5,
+  "goal": "Notebook § 3: store your details in 4 variables",
+  "steps": [
+   "Replace None with your name (text, in quotes)",
+   "Your age as a whole number, your CGPA as a decimal",
+   "likes_python = True or False (no quotes!)",
+   "Run the cell, then run ✅ Check § 3"
+  ],
+  "notes": "Students open the notebook at section 3 and type, not copy-paste. Walk around and look for missing quotes around Priya and spaces in names. Remind them of Shift+Enter to run. After 5 minutes ask one student to read their output aloud."
+ },
+ {
+  "type": "section",
+  "min": 0.5,
+  "num": "04",
+  "title": "input() and type conversion",
+  "subtitle": "Ask the user, then turn text into numbers",
+  "time": "10 min",
+  "notes": "So far we typed the values inside the code. Real apps ask the user: CampusConnect asks for your name and marks. Today we learn input(), and one trap that catches every beginner. Ask: which app asked you to type something today?"
+ },
+ {
+  "type": "flow",
+  "min": 1.5,
+  "title": "input() always gives back text",
+  "steps": [
+   {
+    "icon": "💬",
+    "t": "Program asks",
+    "d": "Shows \"Enter marks: \" and waits"
+   },
+   {
+    "icon": "⌨️",
+    "t": "You type",
+    "d": "Ravi types 85 in the box"
+   },
+   {
+    "icon": "↩️",
+    "t": "Press Enter",
+    "d": "Python reads what was typed"
+   },
+   {
+    "icon": "📦",
+    "t": "Value comes back",
+    "d": "Always TEXT: \"85\" (a str)",
+    "hot": true
+   }
+  ],
+  "caption": "Even if you type a number, input() gives you a str.",
+  "notes": "Type marks = input(\"Enter marks: \") live in Colab. A box appears below the cell; type 85 and press Enter. Then run type(marks) and show it is str. Ask: why would Python give text? Because you might type anything, even your name."
+ },
+ {
+  "type": "mistake",
+  "min": 1.5,
+  "title": "Text + text joins, it does not add",
+  "mono": true,
+  "wrong": "print(\"18\" + \"2\")\n# 182",
+  "right": "print(int(\"18\") + int(\"2\"))\n# 20",
+  "why": "With text, + sticks them side by side. Convert with int() first, then + adds numbers.",
+  "notes": "Imagine Arjun is 18 and we add 2 years: with text we get 182, a very old student! The + sign joins text but adds numbers. So whenever input() gives you a number as text, wrap it in int(). Ask: what does \"Tech\" + \"Fest\" give? TechFest."
+ },
+ {
+  "type": "code",
+  "min": 2,
+  "title": "int(), float() and str() convert values",
+  "file": "Colab cell",
+  "lang": "python",
+  "code": "marks = input(\"Enter marks: \")\nmarks = int(marks)\nprint(marks + 5)\nprint(float(\"8.4\") + 1)\nprint(str(85) + \" marks\")\nint(\"abc\")",
+  "output": "Enter marks: 85\n90\n9.4\n85 marks\nValueError: invalid literal for int()",
+  "explain": [
+   "int() text to whole number, float() to decimal",
+   "str() turns a number into text",
+   "int(\"abc\") fails: abc is not a number"
+  ],
+  "notes": "Run it and type 85 when asked. int turns text into a whole number, float into a decimal, str turns a number back into text. The last line crashes with ValueError: read the last line of the error, as we learned in section 2. Ask: what would int(\"8.4\") do? Also a ValueError; use float for decimals."
+ },
+ {
+  "type": "quiz",
+  "min": 1.5,
+  "sticker": "SPOT THE BUG",
+  "q": "Ravi types 85. marks = input(\"Marks: \") then print(marks + 10). Result?",
+  "options": [
+   "95",
+   "8510",
+   "TypeError",
+   "marks10"
+  ],
+  "answer": 2,
+  "explain": "input() gives str; str + int fails. Fix: int(input(\"Marks: \")) + 10",
+  "notes": "Many will guess 8510. But we are adding a number 10 to text, and Python refuses to mix them: TypeError. Show the error live. The fix is to wrap input() in int(), all in one line."
+ },
+ {
+  "type": "activity",
+  "min": 3,
+  "title": "Your turn: ask and convert",
+  "minutes": 3,
+  "goal": "Notebook § 4: turn text answers into numbers",
+  "steps": [
+   "Run the cell: Maths marks \"78\" and CGPA \"8.4\" arrive as text",
+   "Convert marks with int() and CGPA with float()",
+   "Add 5 grace marks: you should see 83",
+   "Run ✅ Check § 4 (set INTERACTIVE = True to type your own)"
+  ],
+  "notes": "Three minutes in the notebook at section 4. Check that they see str first, then int after converting. Those who finish early can set INTERACTIVE = True and type their own marks. Ask one student: what happened before you used int()?"
+ }
+]

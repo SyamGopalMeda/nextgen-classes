@@ -1,0 +1,850 @@
+{
+ "label": "NextGen · Week 01 · Day 1 · Python basics",
+ "file": "TechDrona-NextGen-Day01-Python-Basics",
+ "title": "Python basics: your first program",
+ "slides": [
+  {
+   "type": "title",
+   "min": 0.5,
+   "kicker": "WEEK 01 · DAY 1",
+   "title": "Python basics: your first program",
+   "subtitle": "From zero to a report card with grades, all in Google Colab",
+   "meta": "95 minutes · NextGen Career Accelerator 2026",
+   "notes": "Welcome everyone to Day 1 of NextGen. Python takes three days, two hours each, and nobody needs any background: we start from zero. By the end of today you will build a report card program for CampusConnect that even decides the grade. Ask: how many of you have written even one line of code before?"
+  },
+  {
+   "type": "objectives",
+   "min": 1,
+   "items": [
+    "Write and run code in Google Colab",
+    "Show output with *print()* and add comments",
+    "Store data in variables (int, float, str, bool)",
+    "Ask the user for input and convert it",
+    "Make decisions with *if* / *elif* / *else*",
+    "Build a student report card with a grade"
+   ],
+   "notes": "Read the six goals slowly. Each goal is one small skill, and each skill gets its own practice time in the notebook. In 95 minutes you will have a program that calculates and decides. Ask: which of these words have you heard before?"
+  },
+  {
+   "type": "agenda",
+   "min": 0.5,
+   "rows": [
+    [
+     "0–5",
+     "Welcome: what a program is, why Python"
+    ],
+    [
+     "5–13",
+     "§1 Google Colab: your coding notebook"
+    ],
+    [
+     "13–23",
+     "§2 Your first program: print() and comments"
+    ],
+    [
+     "23–40",
+     "§3 Variables and data types"
+    ],
+    [
+     "40–50",
+     "§4 input() and type conversion"
+    ],
+    [
+     "50–62",
+     "§5 Operators and f-strings"
+    ],
+    [
+     "62–80",
+     "§6 Conditions: if, elif, else"
+    ],
+    [
+     "80–95",
+     "§7 Mini project: report card · §8 Recap"
+    ]
+   ],
+   "notes": "This is our plan for today. The section numbers match the Colab notebook you will use. After every section you type code yourself. Ask: keep the notebook open in one tab and these slides in mind as we go.",
+   "kicker": "95 minutes"
+  },
+  {
+   "type": "concept",
+   "min": 1.5,
+   "title": "A program is a recipe for the computer",
+   "term": "Program",
+   "definition": "A list of steps, written in a language the computer understands.",
+   "analogy": "Making chai: boil water, add tea, add milk, add sugar. Same steps, same order, every time.",
+   "technical": "The computer runs your lines one by one, from top to bottom.",
+   "why": "Wrong step or wrong order gives a wrong result. Clear steps give a correct program.",
+   "notes": "Use the chai example: if you add sugar before boiling water, the chai still comes out, but not right. A program works the same way: the computer follows your steps exactly, in order. It never guesses what you meant. Ask: what is one daily task you do in fixed steps?"
+  },
+  {
+   "type": "cards",
+   "min": 1,
+   "title": "Why we learn Python first",
+   "cards": [
+    {
+     "icon": "📖",
+     "t": "Easy to read",
+     "d": "Python code reads almost like plain English."
+    },
+    {
+     "icon": "🤖",
+     "t": "AI and data",
+     "d": "Most AI and data tools are built for Python."
+    },
+    {
+     "icon": "🌐",
+     "t": "Web and APIs",
+     "d": "Build app backends, like CampusConnect, in Python."
+    },
+    {
+     "icon": "👥",
+     "t": "Huge community",
+     "d": "Stuck? Millions of answers and free libraries online."
+    }
+   ],
+   "notes": "Python is readable, so you think about the problem, not the symbols. It is the main language for AI and data work, which is where many jobs are. We will also build the CampusConnect backend in Python. Ask: which of these four interests you most?"
+  },
+  {
+   "type": "timeline",
+   "min": 0.5,
+   "title": "Python in 3 days, 2 hours each",
+   "events": [
+    {
+     "t": "Day 1 · today",
+     "d": "Basics and decisions: print, variables, input, if / elif / else"
+    },
+    {
+     "t": "Day 2",
+     "d": "Loops and collections: for, while, lists, dictionaries"
+    },
+    {
+     "t": "Day 3",
+     "d": "Functions, files, errors and OOP"
+    }
+   ],
+   "notes": "Python is three days, two hours each. Today is the base: values, input and decisions. Day 2 adds loops and collections, Day 3 adds functions, files, errors and classes. Ask: which day sounds most exciting to you?"
+  },
+  {
+   "type": "section",
+   "min": 0.5,
+   "num": "01",
+   "title": "Google Colab: your coding notebook",
+   "subtitle": "Write and run Python in the browser, nothing to install",
+   "time": "8 min",
+   "notes": "Section 1. We use Google Colab, so no installation and no setup problems. You only need a browser and a Google account. Ask everyone to open a new browser tab now."
+  },
+  {
+   "type": "flow",
+   "min": 2.5,
+   "title": "Five steps to run your first cell",
+   "steps": [
+    {
+     "icon": "🌐",
+     "t": "Open Colab",
+     "d": "Go to colab.research.google.com"
+    },
+    {
+     "icon": "📓",
+     "t": "New notebook",
+     "d": "Click New notebook"
+    },
+    {
+     "icon": "⌨️",
+     "t": "Type code",
+     "d": "Write inside a code cell"
+    },
+    {
+     "icon": "▶️",
+     "t": "Shift+Enter",
+     "d": "Runs the cell, output shows below",
+     "hot": true
+    },
+    {
+     "icon": "💾",
+     "t": "Save",
+     "d": "File › Save a copy in Drive"
+    }
+   ],
+   "caption": "Code cells run Python. Text cells (+ Text) hold your notes.",
+   "notes": "Do this live on the projector, step by step, and wait for the class. Type print(\"Hello\") in the first cell and press Shift+Enter. Then click + Text and show that a text cell is only for notes, it does not run. Ask: who sees Hello under the cell? Raise your hand."
+  },
+  {
+   "type": "mistake",
+   "min": 2,
+   "title": "Run cells in order, and save",
+   "wrong": "Run cell 3 before cell 1, then close the tab without saving",
+   "right": "Run cells top to bottom. File › Save a copy in Drive",
+   "why": "Later cells need earlier ones. Lost work? Runtime › Restart, then run all cells again from the top.",
+   "notes": "Colab remembers only cells you have actually run. If you skip a cell, later cells can fail. If things get confusing, use Runtime › Restart and run from the top. Ask: where will your saved notebook be? Answer: in your Google Drive."
+  },
+  {
+   "type": "activity",
+   "min": 3,
+   "title": "Your turn: set up your notebook",
+   "minutes": 3,
+   "goal": "Notebook § 1: save your copy and answer 3 Colab questions",
+   "steps": [
+    "Open the notebook link, then File › Save a copy in Drive",
+    "Run the hidden setup cell in § 0 (Shift+Enter)",
+    "Click + Text and write your name and branch",
+    "Answer the 3 questions in TASK § 1, then run ✅ Check"
+   ],
+   "notes": "Three minutes. Walk around and help anyone who cannot sign in to Google. Check that everyone saved a copy in Drive. Ask early finishers to help a neighbour."
+  },
+  {
+   "type": "section",
+   "min": 0.5,
+   "num": "02",
+   "title": "Your first program: print()",
+   "subtitle": "Show output on the screen and write notes with comments",
+   "time": "10 min",
+   "notes": "Section 2. Now we write real programs. print() is how your program talks to you. Ask: what does the word print mean in normal English?"
+  },
+  {
+   "type": "code",
+   "min": 1.5,
+   "title": "print() shows text on the screen",
+   "file": "hello.py",
+   "lang": "python",
+   "code": "print(\"Hello, world!\")\nprint(\"Welcome to CampusConnect\")\nprint('Ravi says hi')",
+   "output": "Hello, world!\nWelcome to CampusConnect\nRavi says hi",
+   "explain": [
+    "Text goes inside quotes: \" \" or ' '",
+    "Each print() starts a new line"
+   ],
+   "notes": "Like a notice board: whatever you put inside print appears on the screen. Type these three lines live and run them. Show that single and double quotes both work, but must match. Ask: what will print show if I remove the quotes?"
+  },
+  {
+   "type": "code",
+   "min": 1.5,
+   "title": "print() can show many values at once",
+   "file": "marks.py",
+   "lang": "python",
+   "code": "print(\"Priya\", 85)\nprint(\"Total:\", 40 + 45)\nprint(\"10 + 5\")\nprint(10 + 5)\nprint(\"A\", \"B\", \"C\", sep=\"-\")",
+   "output": "Priya 85\nTotal: 85\n10 + 5\n15\nA-B-C",
+   "explain": [
+    "Commas join values with a space",
+    "Numbers need no quotes; Python does the maths",
+    "sep= changes the space to anything you like"
+   ],
+   "notes": "Like a cricket scoreboard: a name and a score side by side. Point at lines 3 and 4: in quotes it is just text, without quotes Python calculates. Show sep as a bonus. Ask: what will print(\"5\" , 5) show?"
+  },
+  {
+   "type": "code",
+   "min": 1,
+   "title": "Comments are notes Python skips",
+   "file": "comments.py",
+   "lang": "python",
+   "code": "# Tech Fest welcome message\nprint(\"Tech Fest 2026\")\n# print(\"This line will not run\")\nprint(\"Hall B\")  # venue",
+   "output": "Tech Fest 2026\nHall B",
+   "explain": [
+    "# starts a comment, until the end of the line",
+    "Use comments to explain your code to humans"
+   ],
+   "notes": "A comment is like a sticky note on your textbook: for you, not the exam. Python ignores everything after #. Show that putting # in front of a print turns it off. Ask: how many lines of output will this code show?"
+  },
+  {
+   "type": "mistake",
+   "min": 1.5,
+   "title": "Read the last line of the error",
+   "wrong": "Print(\"Hello\")   # NameError\nprint(\"Hello)   # SyntaxError",
+   "right": "print(\"Hello\")   # small p\nprint(\"Hello\")   # quote closed",
+   "why": "Python is case-sensitive and quotes must close. The last error line names the problem: NameError or SyntaxError.",
+   "mono": true,
+   "notes": "Make both errors live on purpose. Print gives NameError: name 'Print' is not defined. A missing quote gives SyntaxError: unterminated string literal. Teach the habit: scroll to the last line of the red box and read it first. Ask: which error did you get?"
+  },
+  {
+   "type": "quiz",
+   "min": 1,
+   "sticker": "PREDICT THE OUTPUT",
+   "q": "What does this show?  print(\"5 + 3\", 5 + 3)",
+   "options": [
+    "8 8",
+    "5 + 3 8",
+    "5 + 3 5 + 3",
+    "An error"
+   ],
+   "answer": 1,
+   "explain": "In quotes it is text. Without quotes Python adds: 8.",
+   "notes": "Give 20 seconds, then a hand vote for each option. Most students pick 8 8; explain that quotes freeze text exactly as typed. Run it in Colab to confirm. Ask: how would you print 8 8?"
+  },
+  {
+   "type": "activity",
+   "min": 3,
+   "title": "Your turn: your first print()",
+   "minutes": 3,
+   "goal": "Notebook § 2: print your details and fix a broken line",
+   "steps": [
+    "Replace ___ with your name and your college",
+    "Print Total: and 450 in one print(), using a comma",
+    "Fix the line Print(\"I am learning Python\"), remove the #",
+    "Keep the first line # 🧪 TASK § 2, then run ✅ Check"
+   ],
+   "notes": "Three minutes. Walk around and look at the error messages students get. Praise anyone who reads the last line before asking for help. Ask two students to read their pass aloud."
+  },
+  {
+   "type": "section",
+   "min": 0.5,
+   "num": "03",
+   "title": "Variables and data types",
+   "subtitle": "Give your values a name, and know what kind they are",
+   "time": "17 min",
+   "notes": "Now we start storing information. Every app, including CampusConnect, remembers things: names, marks, attendance. Variables are how a program remembers. Ask: where does Instagram keep your username while you use the app?"
+  },
+  {
+   "type": "concept",
+   "min": 2,
+   "kicker": "§3 · VARIABLES",
+   "title": "A variable is a name tag on a value",
+   "term": "Variable",
+   "definition": "A name you give to a value so you can use it again later.",
+   "analogy": "Like the name label on a tiffin box or a hostel locker: the label tells you whose box it is.",
+   "technical": "marks = 85 puts the label *marks* on the value 85. Later, writing marks gives you 85.",
+   "why": "Programs remember things using names: a student's name, marks, attendance in CampusConnect.",
+   "notes": "Hold up an imaginary tiffin box with Ravi's name on it. The label is not the food; it just tells you which box to pick. A variable is the same: a label stuck on a value. Ask the class: if two boxes both say Ravi, which one do you pick? That is why names should be clear."
+  },
+  {
+   "type": "code",
+   "min": 2,
+   "title": "Store Ravi's details in variables",
+   "file": "Colab cell",
+   "lang": "python",
+   "code": "name = \"Ravi\"\nage = 19\nmarks = 85\ncgpa = 8.4\nis_present = True\nprint(name, age, marks)\nprint(cgpa, is_present)",
+   "output": "Ravi 19 85\n8.4 True",
+   "explain": [
+    "Left side: the name. Right side: the value",
+    "Text needs quotes; numbers and True do not",
+    "print() shows the value, not the name"
+   ],
+   "notes": "Type this live in Colab, one line at a time, and run with Shift+Enter. Point out that print shows 85, not the word marks. Text like Ravi needs quotes, numbers and True do not. Ask: what would print(\"name\") show, with quotes? Answer: the word name itself."
+  },
+  {
+   "type": "code",
+   "min": 2,
+   "title": "= means \"store\", not \"equals\"",
+   "file": "Colab cell",
+   "lang": "python",
+   "code": "marks = 85\nprint(\"Before:\", marks)\nmarks = 92   # store a new value\nprint(\"After:\", marks)\nmarks = marks + 3\nprint(\"Bonus:\", marks)",
+   "output": "Before: 85\nAfter: 92\nBonus: 95",
+   "explain": [
+    "= stores the right side in the name on the left",
+    "The new value replaces the old one",
+    "marks = marks + 3: take marks, add 3, store back"
+   ],
+   "notes": "Read = aloud as 'store', never as 'equals'. Ravi's marks were re-checked and went from 85 to 92: the old value is simply replaced. Then marks = marks + 3 looks wrong in maths class, but in Python it means take the current marks, add 3, and store the result back. Ask: after these lines, what is marks? 95."
+  },
+  {
+   "type": "table",
+   "min": 1.5,
+   "title": "Good names and bad names",
+   "cols": [
+    "Name",
+    "Allowed?",
+    "Why"
+   ],
+   "rows": [
+    [
+     "student_name",
+     "Yes, best style",
+     "Words joined with _"
+    ],
+    [
+     "total_marks",
+     "Yes",
+     "Clear meaning"
+    ],
+    [
+     "2nd_name",
+     "Error",
+     "Cannot start with a digit"
+    ],
+    [
+     "student name",
+     "Error",
+     "No spaces allowed"
+    ],
+    [
+     "Name vs name",
+     "Two different names",
+     "Python is case-sensitive"
+    ]
+   ],
+   "verdict": "Use small letters and _ between words: student_name, total_marks.",
+   "notes": "This style is called snake_case: small letters with underscores. Type 2nd_name = \"Ravi\" live and show the SyntaxError. Then show that Name and name are two different variables. Ask: is attendance_percent a good name? Yes, it is clear and follows the rules."
+  },
+  {
+   "type": "concept",
+   "min": 1.5,
+   "kicker": "§3 · DATA TYPES",
+   "title": "Every value has a type",
+   "term": "Data type",
+   "definition": "The kind of value: whole number (int), decimal (float), text (str) or True/False (bool).",
+   "analogy": "In a tiffin, dal, roti and pickle go in different boxes. Different kinds, handled differently.",
+   "technical": "age = 19 is int, cgpa = 8.4 is float, name = \"Ravi\" is str, is_present = True is bool.",
+   "why": "The type decides what works: 85 + 5 adds numbers, but \"85\" + \"5\" joins text.",
+   "notes": "Four types are enough for today: int, float, str and bool. Python looks at the value and picks the type for you. Map each one to Ravi: age is int, cgpa is float, name is str, is_present is bool. Ask: what type is attendance 92.5? Float, because it has a decimal point."
+  },
+  {
+   "type": "code",
+   "min": 2.5,
+   "title": "type() tells you a value's type",
+   "file": "Colab cell",
+   "lang": "python",
+   "code": "print(type(19))\nprint(type(8.4))\nprint(type(\"Ravi\"))\nprint(type(True))\nprint(type(\"85\"))",
+   "output": "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>\n<class 'str'>",
+   "explain": [
+    "Ignore the word class; read the type name",
+    "\"85\" in quotes is text (str), not a number"
+   ],
+   "notes": "Run each line live, but ask the class to predict each answer before you press Shift+Enter. Tell students to ignore the word class and just read the last word. The last line is the surprise: 85 in quotes is a str, not an int. Ask: what is type(85.0)? Float."
+  },
+  {
+   "type": "activity",
+   "min": 5,
+   "title": "Your turn: your own profile",
+   "minutes": 5,
+   "goal": "Notebook § 3: store your details in 4 variables",
+   "steps": [
+    "Replace None with your name (text, in quotes)",
+    "Your age as a whole number, your CGPA as a decimal",
+    "likes_python = True or False (no quotes!)",
+    "Run the cell, then run ✅ Check § 3"
+   ],
+   "notes": "Students open the notebook at section 3 and type, not copy-paste. Walk around and look for missing quotes around Priya and spaces in names. Remind them of Shift+Enter to run. After 5 minutes ask one student to read their output aloud."
+  },
+  {
+   "type": "section",
+   "min": 0.5,
+   "num": "04",
+   "title": "input() and type conversion",
+   "subtitle": "Ask the user, then turn text into numbers",
+   "time": "10 min",
+   "notes": "So far we typed the values inside the code. Real apps ask the user: CampusConnect asks for your name and marks. Today we learn input(), and one trap that catches every beginner. Ask: which app asked you to type something today?"
+  },
+  {
+   "type": "flow",
+   "min": 1.5,
+   "title": "input() always gives back text",
+   "steps": [
+    {
+     "icon": "💬",
+     "t": "Program asks",
+     "d": "Shows \"Enter marks: \" and waits"
+    },
+    {
+     "icon": "⌨️",
+     "t": "You type",
+     "d": "Ravi types 85 in the box"
+    },
+    {
+     "icon": "↩️",
+     "t": "Press Enter",
+     "d": "Python reads what was typed"
+    },
+    {
+     "icon": "📦",
+     "t": "Value comes back",
+     "d": "Always TEXT: \"85\" (a str)",
+     "hot": true
+    }
+   ],
+   "caption": "Even if you type a number, input() gives you a str.",
+   "notes": "Type marks = input(\"Enter marks: \") live in Colab. A box appears below the cell; type 85 and press Enter. Then run type(marks) and show it is str. Ask: why would Python give text? Because you might type anything, even your name."
+  },
+  {
+   "type": "mistake",
+   "min": 1.5,
+   "title": "Text + text joins, it does not add",
+   "mono": true,
+   "wrong": "print(\"18\" + \"2\")\n# 182",
+   "right": "print(int(\"18\") + int(\"2\"))\n# 20",
+   "why": "With text, + sticks them side by side. Convert with int() first, then + adds numbers.",
+   "notes": "Imagine Arjun is 18 and we add 2 years: with text we get 182, a very old student! The + sign joins text but adds numbers. So whenever input() gives you a number as text, wrap it in int(). Ask: what does \"Tech\" + \"Fest\" give? TechFest."
+  },
+  {
+   "type": "code",
+   "min": 2,
+   "title": "int(), float() and str() convert values",
+   "file": "Colab cell",
+   "lang": "python",
+   "code": "marks = input(\"Enter marks: \")\nmarks = int(marks)\nprint(marks + 5)\nprint(float(\"8.4\") + 1)\nprint(str(85) + \" marks\")\nint(\"abc\")",
+   "output": "Enter marks: 85\n90\n9.4\n85 marks\nValueError: invalid literal for int()",
+   "explain": [
+    "int() text to whole number, float() to decimal",
+    "str() turns a number into text",
+    "int(\"abc\") fails: abc is not a number"
+   ],
+   "notes": "Run it and type 85 when asked. int turns text into a whole number, float into a decimal, str turns a number back into text. The last line crashes with ValueError: read the last line of the error, as we learned in section 2. Ask: what would int(\"8.4\") do? Also a ValueError; use float for decimals."
+  },
+  {
+   "type": "quiz",
+   "min": 1.5,
+   "sticker": "SPOT THE BUG",
+   "q": "Ravi types 85. marks = input(\"Marks: \") then print(marks + 10). Result?",
+   "options": [
+    "95",
+    "8510",
+    "TypeError",
+    "marks10"
+   ],
+   "answer": 2,
+   "explain": "input() gives str; str + int fails. Fix: int(input(\"Marks: \")) + 10",
+   "notes": "Many will guess 8510. But we are adding a number 10 to text, and Python refuses to mix them: TypeError. Show the error live. The fix is to wrap input() in int(), all in one line."
+  },
+  {
+   "type": "activity",
+   "min": 3,
+   "title": "Your turn: ask and convert",
+   "minutes": 3,
+   "goal": "Notebook § 4: turn text answers into numbers",
+   "steps": [
+    "Run the cell: Maths marks \"78\" and CGPA \"8.4\" arrive as text",
+    "Convert marks with int() and CGPA with float()",
+    "Add 5 grace marks: you should see 83",
+    "Run ✅ Check § 4 (set INTERACTIVE = True to type your own)"
+   ],
+   "notes": "Three minutes in the notebook at section 4. Check that they see str first, then int after converting. Those who finish early can set INTERACTIVE = True and type their own marks. Ask one student: what happened before you used int()?"
+  },
+  {
+   "type": "section",
+   "min": 0.5,
+   "num": "05",
+   "title": "Operators and f-strings",
+   "subtitle": "Do maths, compare values, and print neat text",
+   "time": "12 min",
+   "notes": "Now Python becomes a calculator. Think of the canteen counter: the cashier adds, multiplies and gives change. Today Python does the same with operators. Ask: what is 17 divided by 5 in whole numbers?"
+  },
+  {
+   "type": "table",
+   "min": 2.5,
+   "title": "Python does maths with operators",
+   "cols": [
+    "Operator",
+    "Meaning",
+    "Example",
+    "Result"
+   ],
+   "rows": [
+    [
+     "+ and -",
+     "add, subtract",
+     "17 + 5, 17 - 5",
+     "22, 12"
+    ],
+    [
+     "* and /",
+     "multiply, divide",
+     "17 * 5, 17 / 5",
+     "85, 3.4"
+    ],
+    [
+     "//",
+     "whole-number divide",
+     "17 // 5",
+     "3"
+    ],
+    [
+     "%",
+     "remainder (what is left)",
+     "17 % 5",
+     "2"
+    ],
+    [
+     "**",
+     "power",
+     "2 ** 3",
+     "8"
+    ]
+   ],
+   "verdict": "/ always gives a decimal: 10 / 2 is 5.0, not 5",
+   "notes": "Type each example in a Colab cell and run it with Shift+Enter. Use the canteen: 17 samosas shared by 5 friends, each gets 17 // 5 = 3, and 17 % 5 = 2 are left over. Also type 78 + 85 + 92 and then divide by 3: / always gives a decimal. Ask: what is 20 % 2? Zero, so 20 is even."
+  },
+  {
+   "type": "code",
+   "min": 2.5,
+   "title": "Comparisons answer True or False",
+   "file": "Notebook § 5",
+   "lang": "python",
+   "code": "marks = 72\nattendance = 100\nprint(marks >= 40)\nprint(attendance == 100)\nprint(marks >= 90)\nprint(marks >= 40 and attendance >= 75)\nprint(marks >= 90 or attendance == 100)",
+   "explain": [
+    "== compares, = stores",
+    "and: both must be True",
+    "or: at least one must be True"
+   ],
+   "notes": "A comparison is a yes/no question, like the hall-ticket check at the exam gate. Python answers with True or False, the bool type from section 3. and needs both answers True; or needs just one. In section 6, if will use exactly these answers to decide. Ask: is 72 != 72 True or False? False.",
+   "output": "True\nTrue\nFalse\nTrue\nTrue"
+  },
+  {
+   "type": "explain",
+   "min": 2,
+   "title": "f-strings put values inside text",
+   "lead": "Think of a WhatsApp message template: 'Hi ___, you scored ___'. An f-string fills the blanks for you. Put f before the quotes and write each variable inside { }.",
+   "points": [
+    {
+     "icon": "✍️",
+     "t": "Start with f",
+     "d": "f\"Hi {name}\" — the f tells Python to fill the { } blanks."
+    },
+    {
+     "icon": "🧩",
+     "t": "Any value fits",
+     "d": "Numbers, text, even sums: f\"Total {m1 + m2}\" works."
+    },
+    {
+     "icon": "🎯",
+     "t": "Neat decimals",
+     "d": ":.2f inside { } rounds to 2 decimal places."
+    }
+   ],
+   "notes": "Before f-strings we used commas in print, and the spacing was hard to control. Type f\"Hi {name}\" with name = 'Ravi' and run it. Then remove the f and show that the braces print as they are. Ask: what happens if you forget the f?"
+  },
+  {
+   "type": "code",
+   "min": 2.5,
+   "title": ":.2f shows exactly 2 decimals",
+   "file": "Notebook § 5",
+   "lang": "python",
+   "code": "name = \"Priya\"\ntotal = 250\naverage = total / 3\nprint(average)\nprint(f\"{name} average: {average:.2f}\")",
+   "notes": "250 divided by 3 gives a long number with many 3s. Nobody wants that on a report card. :.2f means 'show 2 digits after the dot'. Type it live and change 2 to 1 and see what happens. Ask: what would :.0f show?",
+   "output": "83.33333333333333\nPriya average: 83.33"
+  },
+  {
+   "type": "quiz",
+   "min": 2,
+   "sticker": "PREDICT THE OUTPUT",
+   "q": "What does print(7 // 2, 7 % 2) show?",
+   "options": [
+    "3.5 1",
+    "3 1",
+    "3 0.5",
+    "3.5 0"
+   ],
+   "answer": 1,
+   "explain": "7 // 2 is 3 (whole part), 7 % 2 is 1 (left over). An odd number % 2 is 1.",
+   "notes": "Give the class 30 seconds and ask them to vote with fingers 1 to 4. Then run it in Colab. Remind them: 7 chocolates for 2 friends, each gets 3, 1 is left. Ask: what does 8 % 2 give?"
+  },
+  {
+   "type": "section",
+   "min": 0.5,
+   "num": "06",
+   "title": "Conditions: if, elif, else",
+   "subtitle": "Let your program decide what to do",
+   "time": "18 min",
+   "notes": "Section 6. So far every line ran, every time. Real apps decide: allowed or not, pass or fail, which grade. Today your program learns to choose. Ask: what decision did you make this morning that had an if in it?"
+  },
+  {
+   "type": "concept",
+   "min": 1.5,
+   "kicker": "§6 · CONDITIONS",
+   "title": "if runs code only when the answer is True",
+   "term": "if / else",
+   "definition": "A decision: if a condition is True, run some lines. Else, run other lines.",
+   "analogy": "The exam hall gate: attendance 75% or more? Walk in. Less? Detained. One question, two paths.",
+   "technical": "if asks a True/False question, like attendance >= 75. Lines indented under it run only when True.",
+   "why": "Apps decide all the time: allowed or not, pass or fail, grade A or B in CampusConnect.",
+   "notes": "Picture the exam gate. The guard checks one thing, your attendance, and sends you one of two ways. if is that guard: it asks a True or False question, the same comparisons from section 5. Ask: what is the question the guard asks? Is attendance at least 75?"
+  },
+  {
+   "type": "code",
+   "min": 2.5,
+   "title": "if / else picks one of two paths",
+   "file": "Notebook § 6",
+   "lang": "python",
+   "code": "attendance = 82\nif attendance >= 75:\n    print(\"Allowed in exam\")\nelse:\n    print(\"Detained\")\nprint(\"Check done\")",
+   "output": "Allowed in exam\nCheck done",
+   "explain": [
+    "The if line and the else line end with :",
+    "Indented lines run only for their path",
+    "Not indented: runs every time"
+   ],
+   "notes": "Type this live and run it: 82 is at least 75, so we see Allowed in exam. Now change attendance to 60 and run again: Detained. Check done prints both times because it is not indented. Ask: what prints if attendance is exactly 75? Allowed, because >= includes 75."
+  },
+  {
+   "type": "mistake",
+   "min": 2,
+   "title": "Colon, 4 spaces and == in every if",
+   "mono": true,
+   "wrong": "if marks = 40\nprint(\"Pass\")\n# SyntaxError",
+   "right": "if marks == 40:\n    print(\"Pass\")",
+   "why": "== compares, = stores. End the if line with a colon. Indent the lines inside by 4 spaces (Colab adds them after the colon).",
+   "notes": "Three beginner mistakes in one line: = instead of ==, the missing colon, and no indent. Make each mistake live and read the last line of the error: SyntaxError or IndentationError. Show that pressing Enter after the colon makes Colab indent for you. Ask: which of the three did you make first?"
+  },
+  {
+   "type": "code",
+   "min": 3,
+   "title": "elif checks the next rule, in order",
+   "file": "Notebook § 6",
+   "lang": "python",
+   "code": "marks = 68\nif marks >= 75:\n    print(\"Grade A\")\nelif marks >= 60:\n    print(\"Grade B\")\nelif marks >= 40:\n    print(\"Grade C\")\nelse:\n    print(\"Grade F\")",
+   "output": "Grade B",
+   "explain": [
+    "Python checks from the top, one rule at a time",
+    "The first True rule runs; the rest are skipped",
+    "else catches everything left: below 40"
+   ],
+   "notes": "Like the result board: 75 and above is A, 60 and above is B, 40 and above is C, else F. Run it with 68: the first check is False, the second is True, so Grade B, and Python stops there. Change marks to 82, 45 and 30 and run each time. Ask: why does 82 not print both A and B? Python stops at the first True."
+  },
+  {
+   "type": "code",
+   "min": 2,
+   "title": "and checks two things in one if",
+   "file": "Notebook § 6",
+   "lang": "python",
+   "code": "registered = True\npaid = False\nif registered and paid:\n    print(\"Welcome to Tech Fest!\")\nelse:\n    print(\"Please complete payment\")",
+   "output": "Please complete payment",
+   "explain": [
+    "and: both must be True to enter",
+    "Change paid = True: Welcome to Tech Fest!"
+   ],
+   "notes": "Tech Fest entry needs two things: you registered and you paid. Priya registered but has not paid, so and gives False and the else runs. Change paid to True and run again. Ask: what if we used or here? Priya would get in without paying!"
+  },
+  {
+   "type": "quiz",
+   "min": 1.5,
+   "sticker": "PREDICT THE OUTPUT",
+   "q": "marks = 60. Rules: if >= 75 → A, elif >= 60 → B, else → C. What prints?",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "B and C"
+   ],
+   "answer": 1,
+   "explain": "60 >= 60 is True, so B. Python stops at the first True rule.",
+   "notes": "Give 20 seconds, then a hand vote. Some pick C because 60 is not more than 60; remind them >= means at least. Nobody should pick B and C: only one path runs. Run it in Colab to confirm."
+  },
+  {
+   "type": "activity",
+   "min": 5,
+   "title": "Your turn: grades and attendance",
+   "minutes": 5,
+   "goal": "Notebook § 6: grade and attendance with if / elif / else",
+   "steps": [
+    "In TASK § 6, marks = 68: set grade with if / elif / else",
+    "attendance = 70: set status to \"Detained\" or \"Allowed\"",
+    "Print grade and status, then run the cell",
+    "Run ✅ Check § 6: it also tries marks 90, 40 and 39"
+   ],
+   "notes": "Five minutes in the notebook at section 6. Walk around and look for missing colons, = instead of ==, and lines that are not indented. Before Check, put marks back to 68: the check expects grade B and Detained for 70% attendance. Ask early finishers: what grade does exactly 75 get?"
+  },
+  {
+   "type": "section",
+   "min": 0.5,
+   "num": "07",
+   "title": "Mini project: student report card",
+   "subtitle": "Use everything from today, plus a grade",
+   "time": "12 min",
+   "notes": "Now we join all the pieces: input, int(), operators, bool, f-strings and if / elif / else. Every student builds a report card for CampusConnect that decides the grade by itself. Ask: what does a real report card show? Name, marks, total, average, pass or fail, and a grade."
+  },
+  {
+   "type": "flow",
+   "min": 1,
+   "title": "The report card plan in 5 steps",
+   "steps": [
+    {
+     "icon": "⌨️",
+     "t": "Ask",
+     "d": "input() the name and 3 marks"
+    },
+    {
+     "icon": "🔢",
+     "t": "Convert",
+     "d": "int() turns each mark into a number"
+    },
+    {
+     "icon": "➕",
+     "t": "Calculate",
+     "d": "total, average, passed = average >= 40"
+    },
+    {
+     "icon": "🏅",
+     "t": "Grade",
+     "d": "if / elif / else: A, B, C or F",
+     "hot": true
+    },
+    {
+     "icon": "🖨️",
+     "t": "Print",
+     "d": "a neat card with f-strings"
+    }
+   ],
+   "caption": "Plan first, then type. Each step is one or two lines of code.",
+   "notes": "Walk through the plan before anyone types. input() always gives text, so we use int(). The grade uses the same rules as section 6, but on the average: A from 75, B from 60, C from 40, else F. Ask: why do we need int() here? Because '78' + '85' would join text."
+  },
+  {
+   "type": "activity",
+   "min": 7,
+   "title": "Build your report card",
+   "minutes": 7,
+   "goal": "Notebook § 7: total, average, grade and a neat card",
+   "steps": [
+    "Run Step 1: name and 3 marks come in and become int",
+    "Step 2: total, average = total / 3, passed = average >= 40",
+    "Step 3: grade with if / elif / else (A ≥ 75, B ≥ 60, C ≥ 40, else F)",
+    "Step 4: print the card with f-strings and :.2f",
+    "Keep # 🧪 TASK § 7 on top, then run ✅ Check § 7"
+   ],
+   "notes": "Seven minutes in their own notebook, section 7. Walk around and check for missing int(), missing f, and the grade rules in the wrong order. Test with Ravi's marks 78, 85, 92: average 85, grade A. Ask early finishers to try 50, 60, 70: average 60, grade B."
+  },
+  {
+   "type": "code",
+   "min": 1,
+   "title": "Solution, Steps 1–2: ask and calculate",
+   "file": "Notebook § 7 · Steps 1–2",
+   "lang": "python",
+   "code": "student_name = input(\"Name: \")\nmark1 = int(input(\"Maths: \"))\nmark2 = int(input(\"Physics: \"))\nmark3 = int(input(\"Python: \"))\ntotal = mark1 + mark2 + mark3\naverage = total / 3\npassed = average >= 40",
+   "notes": "Here is one way to write it. Run it live and type Ravi, 78, 85, 92. Each mark goes through int() straight away, so total is a real sum: 255, and average is 85.0. passed is a bool: True. Ask: what happens if Ravi types abc for Maths? A ValueError from int().",
+   "output": "Name: Ravi\nMaths: 78\nPhysics: 85\nPython: 92"
+  },
+  {
+   "type": "code",
+   "min": 1,
+   "title": "Solution, Step 3: decide the grade",
+   "file": "Notebook § 7 · Step 3",
+   "lang": "python",
+   "code": "if average >= 75:\n    grade = \"A\"\nelif average >= 60:\n    grade = \"B\"\nelif average >= 40:\n    grade = \"C\"\nelse:\n    grade = \"F\"",
+   "output": "(nothing printed yet: grade is now \"A\")",
+   "notes": "Same rules as section 6, but now on the average, and we store the grade instead of printing it. Ravi's average is 85, so the first rule is True and grade becomes A. Nothing prints yet; we use grade on the card next. Ask: what grade for an average of 59.9? C."
+  },
+  {
+   "type": "code",
+   "min": 1.5,
+   "title": "Solution, Step 4: print the card",
+   "file": "Notebook § 7 · Step 4",
+   "lang": "python",
+   "code": "print(f\"Name       : {student_name}\")\nprint(f\"Total      : {total} / 300\")\nprint(f\"Average    : {average:.2f}\")\nprint(f\"Passed     : {passed}\")\nprint(f\"Grade      : {grade}\")",
+   "notes": "The card uses the variables from the cells above, because Colab remembers them. :.2f shows the average as 85.00. The notebook card also has a percentage line and borders. Ask: what mark average would make Passed False and the grade F? Anything below 40.",
+   "output": "Name       : Ravi\nTotal      : 255 / 300\nAverage    : 85.00\nPassed     : True\nGrade      : A"
+  },
+  {
+   "type": "recap",
+   "min": 1.25,
+   "items": [
+    "print() shows output; # starts a comment",
+    "A variable is a name tag on a value",
+    "input() gives text; int() makes a number",
+    "Comparisons give True or False; f-strings fill in values",
+    "if / elif / else picks one path: colon and 4 spaces"
+   ],
+   "notes": "Read each line and ask a student to give one example for it. These five ideas are the base for every program you will write, and the last one makes your programs smart. Ask: which one was hardest today?"
+  },
+  {
+   "type": "homework",
+   "min": 1.25,
+   "items": [
+    "Odd or even: ask for a number, use % 2 with if / else",
+    "Canteen bill: if the total is above 200, take 10% off, then print it",
+    "Tech Fest entry: ask age and paid (yes/no); allow only if age >= 18 and paid"
+   ],
+   "next": "Day 2: loops and collections",
+   "notes": "All three use today's ideas, and each needs a condition. For odd or even, a number % 2 == 0 means even. For Tech Fest, compare the text answer with == \"yes\". Next class: loops and collections, so the report card can handle a whole class. Ask: who will share their homework on the group?"
+  },
+  {
+   "type": "closing",
+   "min": 0.5,
+   "title": "You wrote your first Python programs!",
+   "subtitle": "Save your notebook to Drive · Day 2: loops and collections",
+   "notes": "Remind everyone: File, Save a copy in Drive. Congratulate them: today they wrote programs that calculate and decide. See you on Day 2."
+  }
+ ]
+}
