@@ -2,7 +2,7 @@
 
 - [Day 1 · Python basics](day-01-python-basics/)
 - [Day 2 · Loops and collections](day-02-loops-and-collections/)
-- Day 3 · Functions, files, errors and OOP (coming soon)
+- [Day 3 · Functions, files, errors and OOP](day-03-functions-files-errors-oop/)
 
 ## The 3-day plan
 Audience: final-year engineering students, zero Python. Environment: Google Colab. Running project: CampusConnect.

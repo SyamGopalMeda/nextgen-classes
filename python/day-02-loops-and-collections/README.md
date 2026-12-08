@@ -17,4 +17,4 @@ Slide titles and notebook headings use the **same numbers** (1.1 … 8.2): when 
 | 87–93 | §7 Mini project: attendance tracker |
 | 93–95 | §8 Recap |
 
-Previous: [Day 1 · Python basics](../day-01-python-basics/) · Next: Day 3 · Functions, files, errors and OOP (coming soon)
+Previous: [Day 1 · Python basics](../day-01-python-basics/) · Next: [Day 3 · Functions, files, errors and OOP](../day-03-functions-files-errors-oop/)
