@@ -1,4 +1,10 @@
-# NextGen Career Accelerator 2026 · Python in 6 hours (3 days × 2 hours)
+# Python module · full Python in 6 hours (3 days × 2 hours)
+
+- [Day 1 · Python basics](day-01-python-basics/)
+- [Day 2 · Loops and collections](day-02-loops-and-collections/)
+- Day 3 · Functions, files, errors and OOP (coming soon)
+
+## The 3-day plan
 Audience: final-year engineering students, zero Python. Environment: Google Colab. Running project: CampusConnect.
 Each day: ~95 min teaching with hands-on (deck + matching Colab notebook) + ~25 min doubts/lab.
 
